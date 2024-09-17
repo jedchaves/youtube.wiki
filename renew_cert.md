@@ -2,42 +2,44 @@
 
 ### Checar Expiração dos Certificados
 O comando deve ser executado de dentro de um `control-plane`:
-```
+```bash
 kubeadm certs check-expiration
 ```
+
 ### Renovar os Certificados
 Quando a versão do Kubernetes é atualizada, os certificados são atualizados automaticamente, caso contrário executar manualmente a renovação
 
 O comando deve ser executado em todos os `control-plane`:
-```
+```bash
 kubeadm certs renew all
 ```
 
-**Obs.:** os procedimentos abaixo devem ser executados em 1 nó por vez.
+> #### ⚠️ **Atenção**
+> **Os procedimentos abaixo devem ser executados em 1 nó por vez.**
 
 Derrubar os PODs estáticos:
-```
+```bash
 mkdir /root/bkp
 mv /etc/kubernetes/manifests/* /root/bkp/
 ```
 
 Verificar se o `kube-apiserver` e os demais pararam de rodar:
-```
+```bash
 watch -d 'crictl ps'
 ```
 Esse comando serve para clusters utilizando o `containerd` como `container runtime`.<br>
-**Obs.:** se não retornar com os containers, utilizar o comando abaixo para configurar o `crictl`:
-```
+Se não retornar com os containers, utilizar o comando abaixo para configurar o `crictl`:
+```bash
 crictl config --set runtime-endpoint=unix:///var/run/containerd/containerd.sock --set image-endpoint=unix:///var/run/containerd/containerd.sock
 ```
 
 Subir novamente os PODs estáticos:
-```
+```bash
 mv /root/bkp/* /etc/kubernetes/manifests/
 ```
 
 Verificar se o `kube-apiserver` e os demais subiram:
-```
+```bash
 watch -d 'crictl ps'
 ```
 
