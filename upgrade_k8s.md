@@ -36,7 +36,7 @@ gpgkey=https://pkgs.k8s.io/core:/stable:/v1.26/rpm/repodata/repomd.xml.key
 exclude=kubelet kubeadm kubectl cri-tools kubernetes-cni
 EOF
 ```
-## DETERMINAR PARA QUAL VERSÃO ATUALIZAR
+## Determinar Para Qual Versão Atualizar
 
 ```
 yum list --showduplicates kubeadm --disableexcludes=kubernetes
@@ -44,7 +44,7 @@ yum list --showduplicates kubeadm --disableexcludes=kubernetes
 > Encontre a versão 1.26 mais recente na lista.<br>
 > Deve se parecer com 1.26.x-0, onde x é o patch mais recente.
 
-### ATUALIZANDO OS CONTROL PLANES
+### Atualizando os Control Planes
 
 O procedimento de atualização nos nós do Control Plane devem ser executados um nó por vez.<br>
 O nó deve ter o arquivo `/etc/kubernetes/admin.conf`.
@@ -156,7 +156,7 @@ systemctl restart kubelet
 kubectl uncordon <NODE-NAME>
 ```
 
-### ATUALIZANDO OS WORKERS
+### Atualizando os Workers
 
 > O procedimento de atualização em Workers deve ser executado um nó por vez.
 
