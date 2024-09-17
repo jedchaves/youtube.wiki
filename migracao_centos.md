@@ -1,5 +1,8 @@
 # Migração do CentOS para o Oracle Linux ou Rocky Linux
 
+> #### 🚨 **Nota Importante**
+> **Esse procedimento pode corromper o sistema operacional, não deixe de salvar um backup e se possível salvar um snap do servidor antes de executar qualquer passo.**
+
 ## Pré-requisitos
 
 Primeiro devemos nos certificar que o yum esteja instalado e funcionando.
