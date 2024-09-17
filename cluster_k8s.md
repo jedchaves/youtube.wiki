@@ -334,7 +334,7 @@ Agora para validarmos se o cluster está funcional, podemos fazer o deploy de um
 kubectl apply -f https://raw.githubusercontent.com/jedchaves/youtube/main/manifestos/nginx-deploy.yaml
 ```
 
-Verificando se o `POD` já está criado.
+Verificando se o `POD` já está em execução.
 
 ```bash
 kubectl get pod
