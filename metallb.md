@@ -12,7 +12,7 @@ O MetalLB visa corrigir esse desequilíbrio, oferecendo uma implementação de L
 
 Se você estiver usando o kube-proxy no modo IPVS, desde o Kubernetes v1.14.2, você deve habilitar o modo strict ARP.
 
-> [!WARNING]
+> [!IMPORTANT]
 > Você não precisa disso se estiver usando o kube-router como service-proxy, pois ele habilita o strict ARP por padrão.
 
 Você pode conseguir isso editando a configuração do kube-proxy no cluster atual:
@@ -54,7 +54,7 @@ Todos os IPs alocados via IPAddressPools contribuem para o pool de IPs que o Met
 
 Gerar o manifesto conforme descrito abaixo para que seja atribuido um IP range.
 
-> [!WARNING]
+> [!IMPORTANT]
 > Lembre-se de fazer os ajustes necessários para o IP roteavel dentro da rede. Não utilize os IPs do service network ou pod network, esses funcionam somente dentro do cluster.
 
 ```yaml
