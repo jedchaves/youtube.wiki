@@ -29,9 +29,14 @@ ipvs:
 ```
 
 ### Instalação via HELM
+
+Adicionar o repositório.
 ```bash
 helm repo add metallb https://metallb.github.io/metallb
 helm repo update
+```
+Instalar o metallb.
+```bash
 helm install metallb metallb/metallb -n metallb-system --create-namespace
 ```
 
