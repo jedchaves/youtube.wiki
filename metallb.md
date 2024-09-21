@@ -35,7 +35,7 @@ helm repo update
 helm install metallb metallb/metallb -n metallb-system --create-namespace
 ```
 
-Verificando o status dos pods.
+Verificar o status dos pods.
 ```bash
 kubectl get pod -n metallb-system
 ```
