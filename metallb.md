@@ -88,7 +88,7 @@ O modo de camada 2 não requer que os IPs sejam vinculados às interfaces de red
 
 Para anunciar o IP vindo de um IPAddressPool, uma instância L2Advertisement deve ser associada ao IPAddressPool.
 
-Por exemplo, a configuração a seguir fornece controle do MetalLB sobre IPs de 192.168.1.240 a 192.168.1.250 e configura o modo Layer 2:
+Por exemplo, a configuração a seguir fornece controle do MetalLB sobre IPs de **192.168.56.240 a 192.168.56.250** e configura o modo Layer 2:
 ```yaml
 apiVersion: metallb.io/v1beta1
 kind: IPAddressPool
