@@ -97,7 +97,7 @@ metadata:
   namespace: metallb-system
 spec:
   addresses:
-  - 192.168.1.240-192.168.1.250
+  - 192.168.56.240-192.168.56.250
 ```
 ```yaml
 apiVersion: metallb.io/v1beta1
