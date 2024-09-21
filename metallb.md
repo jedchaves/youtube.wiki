@@ -28,16 +28,16 @@ ipvs:
   strictARP: true
 ```
 
-### Criação de um namespace especifico para o MetalLB
-```bash
-kubectl create namespace metallb-system
-```
-
 ### Instalação via HELM
 ```bash
 helm repo add metallb https://metallb.github.io/metallb
 helm repo update
-helm install metallb metallb/metallb -n metallb-system
+helm install metallb metallb/metallb -n metallb-system --create-namespace
+```
+
+Verificando o status dos pods.
+```bash
+kubectl get pod -n metallb-system
 ```
 
 Isso implantará o MetalLB em seu cluster, sob o namespace metallb-system. Os componentes do manifesto são:
