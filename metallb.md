@@ -2,9 +2,9 @@
 
 ### Por quê usar o MetalLB
 
-O Kubernetes não oferece uma implementação de Load Balancer para clusters bare-metal. As implementações de Load Balancers de rede que o Kubernetes envia são todas glue code que chama várias plataformas IaaS (GCP, AWS, Azure…). Se você não estiver executando em uma plataforma IaaS compatível (GCP, AWS, Azure…), os Load Balancers permanecerão no estado “pending” indefinidamente quando criados.
+O Kubernetes não oferece uma implementação de Load Balancer para clusters bare-metal. As implementações de Load Balancers de rede que o Kubernetes envia são todas *glue code* que chama várias plataformas IaaS (GCP, AWS, Azure…). Se você não estiver executando em uma plataforma IaaS compatível (GCP, AWS, Azure…), os Load Balancers permanecerão no estado `pending` indefinidamente quando criados.
 
-Os operadores de cluster bare-metal ficam com duas ferramentas menores para trazer o tráfego do usuário para seus clusters, os serviços “NodePort” e “externalIPs”. Ambas as opções têm desvantagens significativas para uso em produção, o que torna os clusters bare-metal cidadãos de segunda classe no ecossistema Kubernetes.
+Os operadores de cluster bare-metal ficam com duas ferramentas menores para trazer o tráfego do usuário para seus clusters, os serviços `NodePort` e `externalIPs`. Ambas as opções têm desvantagens significativas para uso em produção, o que torna os clusters bare-metal cidadãos de segunda classe no ecossistema Kubernetes.
 
 O MetalLB visa corrigir esse desequilíbrio, oferecendo uma implementação de Load Balancer de rede que se integra ao equipamento de rede padrão, para que os serviços externos em clusters bare-metal também “simplesmente funcionem” tanto quanto possível.
 
