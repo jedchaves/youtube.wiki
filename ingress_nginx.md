@@ -156,7 +156,7 @@ metadata:
 spec:
   tls:
   - hosts:
-      - teste.lab.lan
+    - teste.lab.lan
     secretName: lab.lan-ssl
   rules:
   - host: teste.lab.lan
