@@ -173,7 +173,7 @@ spec:
 
 Caso o **ingress** não tenha sido criado ainda, podemos criar da seguinte forma:
 ```bash
-kubectl create ingress teste --rule=teste.lab.lan/*=apache:8080,tls=lab.lan-ssl --class nginx
+kubectl create ingress apache --rule=teste.lab.lan/*=apache:8080,tls=lab.lan-ssl --class nginx
 ```
 
 ### Alterar Certificado Global
