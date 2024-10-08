@@ -114,8 +114,91 @@ Podemos fazer um teste usando o `cURL`.
 curl http://teste.lab.lan
 ```
 
+### Configuração TLS do Ingress
+
+Para que o site seja acessado via **HTTPS** é preciso ter um certificado **SSL**.<br>
+No `Kubernetes` devemos criar um **secret** com o type **TLS** para que o `Ingress Nginx` possa ter acesso ao certificado.
+
+O **secret** pode ser criado usando `kubectl create` ou usando o `YAML`, abaixo temos o exemplo das duas formas.
+
+O YAML ficará parecido com o exemplo abaixo:
+```yaml
+apiVersion: v1
+kind: Secret
+metadata:
+  name: lab.lan-ssl
+  namespace: default
+data:
+  tls.crt: base64 encoded cert
+  tls.key: base64 encoded key
+type: kubernetes.io/tls
+```
+
+Agora por linha de comando podemos usar o comando abaixo:
+```bash
+kubectl create secret tls lab.lan-ssl --cert lab.lan.crt --key lab.lan.key
+```
+
+> [!IMPORTANT]
+> O **secret** deve ficar no mesmo **namespace** que o **ingress**.
+
+Agora que temos o **secret** criado, podemos editar o **ingress** existente ou criar um novo.
+
+Editando o **ingress** existente.
+```bash
+kubectl edit ingress apache
+```
+```yaml
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: apache
+spec:
+  tls:
+  - hosts:
+      - teste.lab.lan
+    secretName: lab.lan-ssl
+  rules:
+  - host: teste.lab.lan
+    http:
+      paths:
+      - path: /
+        pathType: Prefix
+        backend:
+          service:
+            name: apache
+            port:
+              number: 8080
+```
+
+Caso o **ingress** não tenha sido criado ainda, podemos criar da seguinte forma:
+```bash
+kubectl create ingress teste --rule=teste.lab.lan/*=apache:8080,tls=lab.lan-ssl --class nginx
+```
+
+### Alterar Certificado Global
+
+Caso todas as aplicações do cluster ou pelo menos a maior parte delas façam parte do mesmo dominio e tenhamos um certificado com _wildcard_, podemos alterar o certificado global do Nginx.
+
+Para isso devemos editar o `Deployment/DaemonSet` do Nginx e adicionar o parâmetro `--default-ssl-certificate=` na parte de argumentos.
+```bash
+kubectl edit deploy ingress-nginx-controller -n ingress-nginx
+```
+
+Depois de editado deve ficar parecido com o exemplo abaixo:
+```yaml
+    spec:
+      containers:
+      - args:
+        - ...
+        - --default-ssl-certificate=default/lab.lan-ssl
+```
+
 ### Referências
 https://kubernetes.github.io/ingress-nginx/<br>
 https://kubernetes.github.io/ingress-nginx/deploy/#quick-start<br>
 https://github.com/kubernetes/ingress-nginx<br>
 https://kubernetes.github.io/ingress-nginx/user-guide/basic-usage/<br>
+https://kubernetes.io/docs/concepts/services-networking/ingress/#tls<br>
+https://github.com/kubernetes/ingress-nginx/blob/main/docs/user-guide/tls.md<br>
+https://github.com/kubernetes/ingress-nginx/blob/main/docs/user-guide/nginx-configuration/annotations.md<br>
