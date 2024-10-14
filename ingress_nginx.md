@@ -154,6 +154,7 @@ kind: Ingress
 metadata:
   name: apache
 spec:
+  ingressClassName: nginx
   tls:
   - hosts:
     - teste.lab.lan
