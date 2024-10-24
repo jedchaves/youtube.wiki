@@ -59,7 +59,7 @@ Podemos fazer os ajustes e salvar em um arquivo YAML.
 
 Deve ficar parecido com exemplo abaixo:
 ```yaml
-cat << EOF | tee gw-http.yaml
+cat <<EOF>> gw-http.yaml
 apiVersion: networking.istio.io/v1
 kind: Gateway
 metadata:
@@ -95,7 +95,7 @@ Podemos fazer os ajustes e salvar em um arquivo YAML.
 
 Deve ficar parecido com exemplo abaixo:
 ```yaml
-cat << EOF | tee vs-sitea.yaml
+cat <<EOF>> vs-sitea.yaml
 apiVersion: networking.istio.io/v1
 kind: VirtualService
 metadata:
@@ -154,7 +154,7 @@ Agora que temos o **secret** criado, podemos editar o **Gateway** existente ou c
 
 Deve ficar parecido com exemplo abaixo:
 ```yaml
-cat << EOF | tee gw-https.yaml
+cat <<EOF>> gw-https.yaml
 apiVersion: networking.istio.io/v1
 kind: Gateway
 metadata:
@@ -194,7 +194,7 @@ Em alguns casos pode ser necessário ajustar a **versão do Protocolo TLS** ou a
 
 Nesse caso devemos fazer os ajustes no objeto **Gateway** e deve ficar parecido com o exemplo abaixo:
 ```yaml
-cat << EOF | tee gw-https-tlsv1.yaml
+cat <<EOF>> gw-https-tlsv1.yaml
 apiVersion: networking.istio.io/v1
 kind: Gateway
 metadata:
