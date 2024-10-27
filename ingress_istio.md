@@ -214,7 +214,6 @@ spec:
       cipherSuites:
       - ECDHE-RSA-AES128-GCM-SHA256
       - ECDHE-RSA-AES256-GCM-SHA384
-      - ECDHE-RSA-CHACHA20-POLY1305
       - AES128-SHA
       - AES256-SHA
       minProtocolVersion: TLSV1_1
