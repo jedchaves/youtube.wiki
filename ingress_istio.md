@@ -228,7 +228,7 @@ spec:
       protocol: HTTP
     tls:
       httpsRedirect: true
-EOF      
+EOF
 ```      
 
 Aplicar o **Gateway** no cluster.
