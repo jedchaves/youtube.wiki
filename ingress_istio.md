@@ -241,6 +241,14 @@ kubectl apply -f gw-https-tlsv1.yaml
 > [!NOTE]
 > Para que 2 `Gateways` usando o mesmo domínio funcionem, é preciso criar uma nova **controladora**, 1 para cada `Gateway`, caso contrário o `Istio` não saberá tratar as requisições.
 
+### Criar Controladora Secundária
+Caso a gente precise tratar o tráfego do mesmo dominio de forma distinta, criar 2 `Gateways` não é o suficiente, para que funcione precisamos criar 2 `Controladoras`.
+
+Instalação da segunda `Controladora` com seletores únicos.
+```bash
+helm install istio-ingress-tlsv1 istio/gateway -n istio-ingress --set labels.app=istio-ingress-tlsv1 --set labels.istio=ingress-tlsv1
+```
+
 ### Testar Protocolos e Cifras
 Podemos usar o `testssl` ou o `nmap` para validarmos se o Protocolo TLS e as cifras foram aplicadas.
 ```bash
