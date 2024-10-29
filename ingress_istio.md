@@ -238,6 +238,9 @@ kubectl apply -f gw-https-tlsv1.yaml
 > [!CAUTION]
 > Por motivos de segurança, o **TLSv1**, não deve ser utilizado!
 
+> [INFO]
+> Para que 2 `Gateways` usando o mesmo domínio funcionem, é preciso criar uma nova **controladora**, 1 para cada `Gateway`, caso contrário o `Istio` não saberá tratar as requisições.
+
 ### Testar Protocolos e Cifras
 Podemos usar o `testssl` ou o `nmap` para validarmos se o Protocolo TLS e as cifras foram aplicadas.
 ```bash
