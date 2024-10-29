@@ -202,7 +202,7 @@ metadata:
   namespace: istio-ingress
 spec:
   selector:
-    istio: ingress
+    istio: ingress-tlsv1
   servers:
   - hosts:
     - "site-a.lab.lan"
