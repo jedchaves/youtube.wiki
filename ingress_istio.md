@@ -148,7 +148,7 @@ kubectl create secret tls lab.lan-ssl --cert lab.lan.crt --key lab.lan.key -n is
 ```
 
 > [!IMPORTANT]
-> O **secret** deve ficar no mesmo **namespace** que o **Gateway**.
+> O **secret** deve ficar no mesmo **namespace** que a **Controladora**.
 
 Agora que temos o **secret** criado, podemos editar o **Gateway** existente ou criar um novo.
 
