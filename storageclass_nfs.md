@@ -21,10 +21,7 @@ Instalar o **CSI Driver** no **Kubernetes**:
 > Verificar no **Github** qual a última versão estável
 
 ```bash
-helm install csi-driver-nfs csi-driver-nfs/csi-driver-nfs --namespace kube-system \
---set externalSnapshotter.enabled=true \
---set controller.runOnControlPlane=true \
---set controller.replicas=1
+helm install csi-driver-nfs csi-driver-nfs/csi-driver-nfs --namespace kube-system
 ```
 
 Configurar `mountOptions` para `DeleteVolume`:
