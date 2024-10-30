@@ -2,6 +2,11 @@
 
 ### Instalação do CSI Driver com HELM
 
+> [!IMPORTANT]
+> Para que a comunicação com o **NFS Server** funcione, é preciso que todos os nós tenham o **nfs client** instalado.
+> - Distribuições Like Debian o pacote se chama: `nfs-common`.
+> - Distribuições Like Red Hat o pacote se chama: `nfs-utils`.
+
 > [!NOTE]
 > É recomendado olhar as referências para entender os parâmetros e mudar o que for preciso.
 
