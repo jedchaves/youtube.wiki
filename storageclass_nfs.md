@@ -17,9 +17,6 @@ helm repo add csi-driver-nfs https://raw.githubusercontent.com/kubernetes-csi/cs
 
 Instalar o **CSI Driver** no **Kubernetes**:
 
-> [!NOTE]
-> Verificar no **Github** qual a última versão estável
-
 ```bash
 helm install csi-driver-nfs csi-driver-nfs/csi-driver-nfs --namespace kube-system
 ```
