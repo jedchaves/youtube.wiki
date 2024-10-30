@@ -89,6 +89,11 @@ SELECT * FROM pets;
 2 row in set (0.00 sec)
 ```
 
+Reiniciar o **pod**:
+```bash
+kubectl rollout restart deploy/mariadb -n mariadb
+```
+
 Verificar se os dados foram persistidos:
 ```bash
 kubectl exec -it sts/mariadb -n mariadb -- bash
