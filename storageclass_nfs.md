@@ -60,6 +60,9 @@ Instalar o objeto `StorageClass` no **cluster**.
 kubectl apply -f storage-csi-nfs.yaml
 ```
 
+### Testar Storage Class
+[Teste StorageClass](https://github.com/jedchaves/youtube/wiki/teste_storageclass)
+
 ## Referência
 https://kubernetes.io/docs/concepts/storage/storage-classes/<br>
 https://github.com/kubernetes-csi/csi-driver-nfs#readme<br>
