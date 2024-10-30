@@ -49,6 +49,7 @@ parameters:
   csi.storage.k8s.io/provisioner-secret-namespace: "kube-system"  
 reclaimPolicy: Delete
 volumeBindingMode: Immediate
+allowVolumeExpansion: true
 mountOptions:
   - nfsvers=4.1
 EOF
