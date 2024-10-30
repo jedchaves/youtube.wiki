@@ -15,7 +15,7 @@ Criar uma base de dados, uma tabela e popular com alguns dados:
 kubectl exec -it deploy/mariadb -n mariadb -- bash
 ```
 ```bash
-mysql -uroot -psenhasuperforte
+mariadb -uroot -psenhasuperforte
 
 CREATE DATABASE teste;
 USE teste;
@@ -45,7 +45,7 @@ Verificar se os dados foram persistidos:
 kubectl exec -it deploy/mariadb -n mariadb -- bash
 ```
 ```bash
-mysql -uroot -psenhasuperforte
+mariadb -uroot -psenhasuperforte
 
 USE teste;
 
@@ -69,7 +69,7 @@ Criar uma base de dados, uma tabela e popular com alguns dados:
 kubectl exec -it sts/mariadb -n mariadb -- bash
 ```
 ```bash
-mysql -uroot -psenhasuperforte
+mariadb -uroot -psenhasuperforte
 
 CREATE DATABASE teste;
 USE teste;
@@ -94,7 +94,7 @@ Verificar se os dados foram persistidos:
 kubectl exec -it sts/mariadb -n mariadb -- bash
 ```
 ```bash
-mysql -uroot -psenhasuperforte
+mariadb -uroot -psenhasuperforte
 
 SELECT * FROM pets;
 +----------+-------+---------+------+------------+
