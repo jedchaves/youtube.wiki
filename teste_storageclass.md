@@ -101,6 +101,10 @@ kubectl exec -it sts/mariadb -n mariadb -- bash
 ```bash
 mariadb -uroot -psenhasuperforte
 
+SHOW databases;
+
+USE teste;
+
 SELECT * FROM pets;
 +----------+-------+---------+------+------------+
 | nome     | tutor | especie | sexo | nascimento |
