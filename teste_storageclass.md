@@ -91,7 +91,7 @@ SELECT * FROM pets;
 
 Reiniciar o **pod**:
 ```bash
-kubectl rollout restart deploy/mariadb -n mariadb
+kubectl rollout restart sts/mariadb -n mariadb
 ```
 
 Verificar se os dados foram persistidos:
