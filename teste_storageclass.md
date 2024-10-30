@@ -49,7 +49,7 @@ mariadb -uroot -psenhasuperforte
 
 USE teste;
 
-SELECT * FROM pets;
+SHOW databases;
 ```
 
 Limpar a instalação sem `PVC`:
