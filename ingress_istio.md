@@ -144,7 +144,7 @@ type: kubernetes.io/tls
 
 Agora por linha de comando podemos usar o comando abaixo:
 ```bash
-kubectl create secret tls lab.lan-ssl --cert lab.lan.crt --key lab.lan.key -n istio-ingress
+kubectl create secret tls lab.lan-ssl --cert chain-lab.lan.crt --key lab.lan.key -n istio-ingress
 ```
 
 > [!IMPORTANT]
