@@ -19,18 +19,8 @@ Instalar o **CSI Driver** no **Kubernetes**:
 
 ```bash
 helm install csi-driver-nfs csi-driver-nfs/csi-driver-nfs --namespace kube-system \
---set externalSnapshotter.enabled=true \
 --set controller.runOnControlPlane=true \
 --set controller.replicas=1
-```
-
-Configurar `mountOptions` para `DeleteVolume`:
-
-> [!NOTE]
-> Como o `DeleteVolumeRequest` não fornece `mountOptions`, a seguir está a solução alternativa para fornecer `mountOptions` para o `DeleteVolume`. Mais detalhes [aqui](https://github.com/kubernetes-csi/csi-driver-nfs/issues/260).
-
-```bash
-kubectl create secret generic mount-options --from-literal mountOptions="nfsvers=3,hard" -n kube-system
 ```
 
 ## Storage Class
@@ -47,8 +37,6 @@ provisioner: nfs.csi.k8s.io
 parameters:
   server: <ip servidor nfs>
   share: <path do nfs>
-  csi.storage.k8s.io/provisioner-secret-name: "mount-options"
-  csi.storage.k8s.io/provisioner-secret-namespace: "kube-system"  
 reclaimPolicy: Delete
 volumeBindingMode: Immediate
 mountOptions:
