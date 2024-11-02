@@ -14,9 +14,9 @@ O Metrics Server oferece:
 - Eficiência de recursos, utilizando 1 milicore de CPU e 2 MB de memória para cada nó em um cluster;
 - Suporte escalável para clusters de até 5.000 nós.
 
-### Instalação via HELM
+### Instalação via Helm
 
-O `Metrics Server` pode ser instalado via manifesto ou **HELM**, aqui usaremos o **HELM**.
+O `Metrics Server` pode ser instalado via manifesto ou **Helm**, aqui usaremos o **Helm**.
 
 Adicionar o repositório:
 ```bash
