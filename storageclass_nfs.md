@@ -10,13 +10,17 @@
 > [!NOTE]
 > É recomendado olhar as referências para entender os parâmetros e mudar o que for preciso.
 
-Instalar o repositório no Helm:
+Adicionar o repositório no `CSI NFS` no Helm:
 ```bash
 helm repo add csi-driver-nfs https://raw.githubusercontent.com/kubernetes-csi/csi-driver-nfs/master/charts
 ```
 
-Instalar o **CSI Driver** no **Kubernetes**:
+Atualizar o **chart** dos repositórios:
+```bash
+helm repo update
+```
 
+Instalar o **CSI Driver** no **Kubernetes**:
 ```bash
 helm install csi-driver-nfs csi-driver-nfs/csi-driver-nfs --namespace kube-system \
 --set externalSnapshotter.enabled=true \
