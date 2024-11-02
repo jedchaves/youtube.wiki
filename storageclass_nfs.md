@@ -1,6 +1,6 @@
 ## Como Instalar e Configurar CSI NFS
 
-### Instalação do CSI Driver com HELM
+### Instalação do CSI Driver com Helm
 
 > [!IMPORTANT]
 > Para que a comunicação com o **NFS Server** funcione, é preciso que todos os nós tenham o **nfs client** instalado.
@@ -10,7 +10,7 @@
 > [!NOTE]
 > É recomendado olhar as referências para entender os parâmetros e mudar o que for preciso.
 
-Instalar o repositório no HELM:
+Instalar o repositório no Helm:
 ```bash
 helm repo add csi-driver-nfs https://raw.githubusercontent.com/kubernetes-csi/csi-driver-nfs/master/charts
 ```
@@ -19,6 +19,7 @@ Instalar o **CSI Driver** no **Kubernetes**:
 
 ```bash
 helm install csi-driver-nfs csi-driver-nfs/csi-driver-nfs --namespace kube-system \
+--set externalSnapshotter.enabled=true \
 --set controller.runOnControlPlane=true \
 --set controller.replicas=1
 ```
